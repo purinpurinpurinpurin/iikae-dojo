@@ -889,7 +889,7 @@ function load() {
   try { return normalize(JSON.parse(txt)); }
   catch (e) {
     // 壊れた記録は消さずに別の場所へ退避してから、まっさらで始める
-    try { localStorage.setItem(KEY + '_broken', txt); } catch (e2) {}
+    try { const bk = KEY + '_broken'; if (localStorage.getItem(bk) == null) localStorage.setItem(bk, txt); else localStorage.setItem(bk + '_' + Date.now(), txt); } catch (e2) {}
     loadNotice = '前の記録がうまく読めなかったので、控えに残して新しく始めました。';
     return blank();
   }
