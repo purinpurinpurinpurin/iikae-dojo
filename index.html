@@ -652,33 +652,54 @@
 <script src="data/ruigo_more.js"></script>
 <script src="data/kaiwa7.js"></script>
 <script src="data/kaiwa8.js"></script>
+<script src="data/iikae_more4.js"></script>
+<script src="data/imi_more4.js"></script>
+<script src="data/katakana_more2.js"></script>
+<script src="data/yomi_more3.js"></script>
+<script src="data/taigi_more2.js"></script>
+<script src="data/anaume_more3.js"></script>
+<script src="data/goyou_more3.js"></script>
+<script src="data/keigo_more3.js"></script>
+<script src="data/tatoe_more3.js"></script>
+<script src="data/kaiwa9.js"></script>
+<script src="data/kaiwa10.js"></script>
+<script src="data/narabe_more3.js"></script>
+<script src="data/hard_imi3.js"></script>
+<script src="data/hard_yomi3.js"></script>
+<script src="data/hard_koji3.js"></script>
+<script src="data/hard_iikae3.js"></script>
+<script src="data/dokkai4.js"></script>
+<script src="data/free_more4.js"></script>
+<script src="data/tsukkomi_more3.js"></script>
+<script src="data/sango_more3.js"></script>
+<script src="data/ruigo_more2.js"></script>
 
 <script>
 // ===== データをまとめる =====
 const D = {
-  iikae:    [].concat(window.QUESTIONS || [], window.IIKAE_MORE || [], window.IIKAE_MORE2 || [], window.IIKAE_MORE3 || []),
-  keigo:    [].concat(window.KEIGO || [], window.KEIGO_MORE || [], window.KEIGO_MORE2 || []),
-  imi:      [].concat(window.IMI || [], window.IMI_MORE || [], window.IMI_MORE2 || [], window.IMI_MORE3 || []),
-  yomi:     [].concat(window.YOMI || [], window.YOMI_MORE || [], window.YOMI_MORE2 || []),
-  katakana: [].concat(window.KATAKANA || [], window.KATAKANA_MORE || []),
-  taigi:    [].concat(window.TAIGI || [], window.TAIGI_MORE || []),
-  anaume:   [].concat(window.ANAUME || [], window.ANAUME_MORE || [], window.ANAUME_MORE2 || []),
-  goyou:    [].concat(window.GOYOU || [], window.GOYOU_MORE || [], window.GOYOU_MORE2 || []),
-  tatoe:    [].concat(window.TATOE || [], window.TATOE_MORE || [], window.TATOE_MORE2 || []),
-  narabe:   [].concat(window.NARABE || [], window.NARABE_MORE || [], window.NARABE_MORE2 || []),
-  free:     [].concat(window.FREE || [], window.FREE_MORE || [], window.FREE_MORE2 || [], window.FREE_MORE3 || []),
-  tsukkomi: [].concat(window.TSUKKOMI || [], window.TSUKKOMI_MORE || [], window.TSUKKOMI_MORE2 || []),
-  sango:    [].concat(window.SANGO || [], window.SANGO_MORE || [], window.SANGO_MORE2 || []),
-  kaiwa:    [].concat(window.KAIWA1 || [], window.KAIWA2 || [], window.KAIWA3 || [], window.KAIWA4 || [], window.KAIWA5 || [], window.KAIWA6 || [], window.KAIWA7 || [], window.KAIWA8 || []),
-  dk_kiji:     [].concat(window.DOKKAI_KIJI || [], window.DOKKAI_KIJI2 || [], window.DOKKAI_KIJI3 || []),
-  dk_oshirase: [].concat(window.DOKKAI_OSHIRASE || [], window.DOKKAI_OSHIRASE2 || [], window.DOKKAI_OSHIRASE3 || []),
-  dk_honne:    [].concat(window.DOKKAI_HONNE || [], window.DOKKAI_HONNE2 || [], window.DOKKAI_HONNE3 || []),
-  dk_tsunagi:  [].concat(window.DOKKAI_TSUNAGI || [], window.DOKKAI_TSUNAGI2 || [], window.DOKKAI_TSUNAGI3 || []),
-  ruigo:    [].concat(window.RUIGO || [], window.RUIGO_MORE || []),
-  h_imi:    [].concat(window.HARD_IMI || [], window.HARD_IMI2 || []),
-  h_yomi:   [].concat(window.HARD_YOMI || [], window.HARD_YOMI2 || []),
-  h_koji:   [].concat(window.HARD_KOJI || [], window.HARD_KOJI2 || []),
-  h_iikae:  [].concat(window.HARD_IIKAE || [], window.HARD_IIKAE2 || []),
+  iikae:    [].concat(window.QUESTIONS || [], window.IIKAE_MORE || [], window.IIKAE_MORE2 || [], window.IIKAE_MORE3 || [], window.IIKAE_MORE4 || []),
+  keigo:    [].concat(window.KEIGO || [], window.KEIGO_MORE || [], window.KEIGO_MORE2 || [], window.KEIGO_MORE3 || []),
+  imi:      [].concat(window.IMI || [], window.IMI_MORE || [], window.IMI_MORE2 || [], window.IMI_MORE3 || [], window.IMI_MORE4 || []),
+  yomi:     [].concat(window.YOMI || [], window.YOMI_MORE || [], window.YOMI_MORE2 || [], window.YOMI_MORE3 || []),
+  katakana: [].concat(window.KATAKANA || [], window.KATAKANA_MORE || [], window.KATAKANA_MORE2 || []),
+  taigi:    [].concat(window.TAIGI || [], window.TAIGI_MORE || [], window.TAIGI_MORE2 || []),
+  anaume:   [].concat(window.ANAUME || [], window.ANAUME_MORE || [], window.ANAUME_MORE2 || [], window.ANAUME_MORE3 || []),
+  goyou:    [].concat(window.GOYOU || [], window.GOYOU_MORE || [], window.GOYOU_MORE2 || [], window.GOYOU_MORE3 || []),
+  tatoe:    [].concat(window.TATOE || [], window.TATOE_MORE || [], window.TATOE_MORE2 || [], window.TATOE_MORE3 || []),
+  narabe:   [].concat(window.NARABE || [], window.NARABE_MORE || [], window.NARABE_MORE2 || [], window.NARABE_MORE3 || []),
+  free:     [].concat(window.FREE || [], window.FREE_MORE || [], window.FREE_MORE2 || [], window.FREE_MORE3 || [], window.FREE_MORE4 || []),
+  tsukkomi: [].concat(window.TSUKKOMI || [], window.TSUKKOMI_MORE || [], window.TSUKKOMI_MORE2 || [], window.TSUKKOMI_MORE3 || []),
+  sango:    [].concat(window.SANGO || [], window.SANGO_MORE || [], window.SANGO_MORE2 || [], window.SANGO_MORE3 || []),
+  kaiwa:    [].concat(window.KAIWA1 || [], window.KAIWA2 || [], window.KAIWA3 || [], window.KAIWA4 || [], window.KAIWA5 || [], window.KAIWA6 || [], window.KAIWA7 || [], window.KAIWA8 || [], window.KAIWA9 || [], window.KAIWA10 || []),
+  dk_kiji:     [].concat(window.DOKKAI_KIJI || [], window.DOKKAI_KIJI2 || [], window.DOKKAI_KIJI3 || [], window.DOKKAI_KIJI4 || []),
+  dk_oshirase: [].concat(window.DOKKAI_OSHIRASE || [], window.DOKKAI_OSHIRASE2 || [], window.DOKKAI_OSHIRASE3 || [], window.DOKKAI_OSHIRASE4 || []),
+  dk_honne:    [].concat(window.DOKKAI_HONNE || [], window.DOKKAI_HONNE2 || [], window.DOKKAI_HONNE3 || [], window.DOKKAI_HONNE4 || []),
+  dk_tsunagi:  [].concat(window.DOKKAI_TSUNAGI || [], window.DOKKAI_TSUNAGI2 || [], window.DOKKAI_TSUNAGI3 || [], window.DOKKAI_TSUNAGI4 || []),
+  ruigo:    [].concat(window.RUIGO || [], window.RUIGO_MORE || [], window.RUIGO_MORE2 || []),
+  h_imi:    [].concat(window.HARD_IMI || [], window.HARD_IMI2 || [], window.HARD_IMI3 || []),
+  h_yomi:   [].concat(window.HARD_YOMI || [], window.HARD_YOMI2 || [], window.HARD_YOMI3 || []),
+  h_koji:   [].concat(window.HARD_KOJI || [], window.HARD_KOJI2 || [], window.HARD_KOJI3 || []),
+  h_iikae:  [].concat(window.HARD_IIKAE || [], window.HARD_IIKAE2 || [], window.HARD_IIKAE3 || []),
 };
 const HARD_MODES = ['h_imi', 'h_yomi', 'h_koji', 'h_iikae'];
 const DOKKAI_MODES = ['dk_kiji', 'dk_oshirase', 'dk_honne', 'dk_tsunagi'];
