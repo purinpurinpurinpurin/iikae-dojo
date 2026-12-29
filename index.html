@@ -932,6 +932,12 @@ function migrate(s) {
 }
 let S = load();
 let saveWarned = false;
+// 同じアプリを2つ開いた時、古い中身で上書きしないように、もう片方の保存を読み直す
+window.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue) return;
+  try { const s = JSON.parse(e.newValue); if (s && typeof s === 'object' && !Array.isArray(s)) S = normalize(s); } catch (_) {}
+});
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // 「戻る」で古い画面が復活した時は読み直す
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) {
@@ -1035,8 +1041,10 @@ function record(id, ok) {
   st.seen++; if (ok) st.ok++; else st.ng++;
   // 間隔をあけた復習: 正解するたびに次に出す日を延ばし、間違えたら翌日に戻す
   if (ok) {
-    st.stage = Math.min((st.stage || 0) + (first ? 2 : 1), SRS_DAYS.length);
-    st.due = dayNo() + SRS_DAYS[st.stage - 1];
+    if (first || !st.due || st.due <= dayNo()) { // 復習の日が来ている時だけ段階を進める(同じ日に何度正解しても先に進みすぎない)
+      st.stage = Math.min((st.stage || 0) + (first ? 2 : 1), SRS_DAYS.length);
+      st.due = dayNo() + SRS_DAYS[st.stage - 1];
+    }
   } else {
     st.stage = 0; st.due = dayNo() + 1;
   }
@@ -2768,6 +2776,7 @@ function importData(input) {
       if (!isObj(data) || typeof data.point !== 'number') throw new Error('形が違う');
       const fixed = normalize(data);   // 先に形を確かめてから、置きかえる
       if (!confirm(`この記録(${fixed.point}ポイント)に置きかえます。いまの記録は消えます。よろしいですか？`)) { input.value = ''; return; }
+      try { localStorage.setItem(KEY + '_before_restore', JSON.stringify(S)); } catch (e2) {}
       S = fixed; save(); toast('📂 記録を戻しました'); goHome();
     } catch (e) { alert('このファイルは読み込めませんでした。'); }
     input.value = '';
